@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "stackfallRecords": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$recordId": {
+          ".validate": "newData.hasChildren(['mode', 'score', 'lines', 'level', 'startLevel', 'garbageHeight', 'completed', 'timeStamp'])",
+          "mode": { ".validate": "newData.isString() && (newData.val() === 'MARATHON' || newData.val() === 'LINES_25')" },
+          "score": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999" },
+          "lines": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999" },
+          "level": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99" },
+          "startLevel": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9" },
+          "garbageHeight": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+          "completed": { ".validate": "newData.isBoolean()" },
+          "timeStamp": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
