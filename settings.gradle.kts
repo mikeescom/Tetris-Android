@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tetris"
+rootProject.name = "Stackfall"
 include(":app")

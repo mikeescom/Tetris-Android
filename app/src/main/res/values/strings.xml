@@ -1,3 +1,24 @@
 <resources>
-    <string name="app_name">Tetris</string>
+    <string name="app_name">Stackfall</string>
+
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="signed_in_as">Signed in as\n%1$s</string>
+    <string name="accounts_unavailable">Accounts aren\'t set up in this build, so records can\'t be saved online. You can still play.</string>
+    <string name="reset_link_sent">If that email has an account, a password reset link is on its way.</string>
+
+    <string name="error_fields_empty">Enter your email and password.</string>
+    <string name="error_email_empty">Enter your email first, then tap Forgot password.</string>
+    <string name="error_wrong_credentials">Wrong email or password.</string>
+    <string name="error_email_in_use">That email already has an account. Sign in instead.</string>
+    <string name="error_weak_password">Use a password of at least 6 characters.</string>
+    <string name="error_network">No connection. Check your internet and try again.</string>
+    <string name="error_no_google_account">No Google account is available on this device.</string>
+    <string name="error_password_required">Enter your password to confirm.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <string name="delete_account_title">Delete account?</string>
+    <string name="delete_account_message">Your account and all your records will be deleted for good. You\'ll be asked to confirm with Google.</string>
+    <string name="delete_account_message_password">Your account and all your records will be deleted for good. Enter your password to confirm.</string>
+    <string name="delete_account_confirm">Delete</string>
 </resources>

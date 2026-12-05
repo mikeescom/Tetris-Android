@@ -1,12 +1,18 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# R8 rules for release builds. Libraries (Firebase, AndroidX) ship their own consumer rules;
+# these cover what this app's own code needs.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Firebase Realtime Database reads and writes RemoteRecord by reflection
+# (getValue(RemoteRecord::class.java) / setValue(record)), so its no-arg constructor and
+# property names must survive. Signature keeps generic types for the database mapper.
+-keepattributes Signature
+-keepclassmembers class com.msmikeescom.stackfall.data.remote.** {
+    *;
+}
+
+# Credential Manager finds its Play Services provider by reflection.
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** {
+  *;
+}
+
+-keepattributes SourceFile,LineNumberTable
